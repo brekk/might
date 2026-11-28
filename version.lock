@@ -1,5 +1,5 @@
 {
-  "buildHash": "c92fec522de872ee0efa5a08163cd52c",
+  "buildHash": "2a22122551e0f8f3928a5c16f2d89d76",
   "jsApi": {
     "apiInstances": [
       "MonadRec Might",
@@ -52,5 +52,5 @@
       ]
     }
   },
-  "versionHash": "3accddf64b1dd03abeb9b0b3e5a7ba44"
+  "versionHash": "b24db5c8391ec5c5d93cd0ac083acbdf"
 }

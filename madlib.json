@@ -1,6 +1,6 @@
 {
   "name": "might",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "src/Might.mad",
   "importAliases": {
     ".": "src"
