@@ -1,7 +1,7 @@
 import Array from "Array"
 import IO from "IO"
 
-import Baton from "@/Baton"
+import Be from "@/Be"
 import Might from "@/Might"
 
 
@@ -23,19 +23,16 @@ mainAlgebraic = () => {
 
   raw = Might.run(Might.whileM(Might.mighty(false), Might.mighty("cool")))
   IO.pTrace("RAWAWAWAW", raw)
-  twoThousand = Baton.might(2000)
-  IO.pTrace("baton", Might.run(twoThousand))
-  IO.pTrace("hooray", Might.run(Baton.grab(Baton.Baton(Array.fromList([2000])))))
-  IO.pTrace(
-    "hooray * 2",
-    Might.run(Baton.change((x) => x * 2, Baton.Baton(Array.fromList([2000])))),
-  )
+  twoThousand = Be.might(2000)
+  IO.pTrace("Be", Might.run(twoThousand))
+  IO.pTrace("hooray", Might.run(Be.grab(Be.Be(Array.fromList([2000])))))
+  IO.pTrace("hooray * 2", Might.run(Be.change((x) => x * 2, Be.Be(Array.fromList([2000])))))
 
   runner = (limit) => Might.run(
     do {
-      b <- Baton.might(0)
-      c <- Might.whileM(map((n) => n < limit, Baton.grab(b)), Baton.changeDrop((n) => n + 1, b))
-      return Baton.grab(b)
+      b <- Be.might(0)
+      c <- Might.whileM(map((n) => n < limit, Be.grab(b)), Be.changeDrop((n) => n + 1, b))
+      return Be.grab(b)
     },
   )
   IO.pTrace("RUNNER: 3", runner(3))
@@ -66,14 +63,15 @@ main = () => {
     "RAW",
     Might.run(
       do {
-        n <- Baton.might(0)
-        built = twiceM(Baton.changeDrop((c) => c + 1, n))
+        Be <- Be.might(0)
+        built = twiceM(Be.changeDrop((c) => c + 1, Be))
         // 0: built, not run
-        before <- Baton.grab(n)
+        before <- Be.grab(Be)
         _ <- built
         // 2
-        after <- Baton.grab(n)
-        return Might.mighty(#[before, after])
+        after <- Be.grab(Be)
+        // return Might.mighty(#[before, after])
+        return Might.mighty(#[Be, before, after])
       },
     ),
   )

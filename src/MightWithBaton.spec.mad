@@ -2,7 +2,7 @@ import IO from "IO"
 
 import Study from "Study"
 
-import Baton from "@/Baton"
+import Be from "@/Be"
 import Might from "@/Might"
 
 
@@ -11,9 +11,9 @@ Study.report((x) => x == "yes", "smoke test", [#["yes", true]])
 Study.report(
   (limit) => Might.run(
     do {
-      b <- Baton.might(0)
-      _ <- Might.whileM(map((n) => n < limit, Baton.grab(b)), Baton.changeDrop((n) => n + 1, b))
-      return Baton.grab(b)
+      b <- Be.one(0)
+      _ <- Might.whileM(map((n) => n < limit, Be.grab(b)), Be.changeDrop((n) => n + 1, b))
+      return Be.grab(b)
     },
   ),
   "Might.whileM runs the body until the condition fails",
@@ -22,9 +22,9 @@ Study.report(
 Study.report(
   (limit) => Might.run(
     do {
-      b <- Baton.might(0)
-      _ <- Might.until(map((n) => n >= limit, Baton.change((n) => n + 1, b)))
-      return Baton.grab(b)
+      b <- Be.one(0)
+      _ <- Might.until(map((n) => n >= limit, Be.change((n) => n + 1, b)))
+      return Be.grab(b)
     },
   ),
   "Might.until runs the condition at least once",
@@ -34,9 +34,9 @@ Study.report(
   Study.caseN2(
     (lo, hi) => Might.run(
       do {
-        b <- Baton.might(0)
-        _ <- Might.for(lo, hi, (i) => Baton.changeDrop((n) => n + i, b))
-        return Baton.grab(b)
+        b <- Be.one(0)
+        _ <- Might.for(lo, hi, (i) => Be.changeDrop((n) => n + i, b))
+        return Be.grab(b)
       },
     ),
   ),
@@ -46,9 +46,9 @@ Study.report(
 Study.report(
   (xs) => Might.run(
     do {
-      b <- Baton.might([])
-      _ <- Might.forEach((x) => Baton.changeDrop((acc) => acc ++ [x], b), xs)
-      return Baton.grab(b)
+      b <- Be.one([])
+      _ <- Might.forEach((x) => Be.changeDrop((acc) => acc ++ [x], b), xs)
+      return Be.grab(b)
     },
   ),
   "Might.forEach",
@@ -57,9 +57,9 @@ Study.report(
 Study.report(
   (n) => Might.run(
     do {
-      b <- Baton.might(n)
-      _ <- Might.mighty(Baton.changeDrop((x) => x + 1, b))
-      return Baton.grab(b)
+      b <- Be.one(n)
+      _ <- Might.mighty(Be.changeDrop((x) => x + 1, b))
+      return Be.grab(b)
     },
   ),
   "Might values do nothing until run",
@@ -70,19 +70,19 @@ Study.report(
     do {
       a <- fresh
       b <- fresh
-      _ <- Baton.changeDrop((x) => x + 1, a)
-      return Baton.grab(b)
+      _ <- Be.changeDrop((x) => x + 1, a)
+      return Be.grab(b)
     },
   ),
-  "Baton.might allocates on run",
-  [#[Baton.might(0), 0]],
+  "Be.one allocates on run",
+  [#[Be.one(0), 0]],
 )
 Study.report(
   (n) => Might.run(
     do {
-      b <- Baton.might(n)
-      _ <- Might.mighty(chain((_) => Baton.changeDrop((x) => x + 1, b), Baton.grab(b)))
-      return Baton.grab(b)
+      b <- Be.one(n)
+      _ <- Might.mighty(chain((_) => Be.changeDrop((x) => x + 1, b), Be.grab(b)))
+      return Be.grab(b)
     },
   ),
   "chain defers",

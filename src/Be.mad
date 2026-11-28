@@ -9,18 +9,18 @@ import Might from "@/Might"
 
 
 
-export type Baton a = Baton(Array a)
-export baton = (a) => Baton(Array.fromList([a]))
-might :: a -> Might (Baton a)
-export might = (a) => Might.Might(() => baton(a))
-grab :: Baton a -> Might a
+export type Be a = Be(Array a)
+export create = (a) => Be(Array.fromList([a]))
+one :: a -> Might (Be a)
+export one = (a) => Might.Might(() => create(a))
+grab :: Be a -> Might a
 export grab = where {
-  Baton(arr) =>
+  Be(arr) =>
     Might.Might(() => Array.unsafeAt(0, arr))
 }
-change :: (a -> a) -> Baton a -> Might a
+change :: (a -> a) -> Be a -> Might a
 export change = (f, ref) => where(ref) {
-  Baton(arr) =>
+  Be(arr) =>
     Might.Might(
       () => {
         x = f(Array.unsafeAt(0, arr))
@@ -29,9 +29,9 @@ export change = (f, ref) => where(ref) {
       },
     )
 }
-changeDrop :: (a -> a) -> Baton a -> Might {}
+changeDrop :: (a -> a) -> Be a -> Might {}
 export changeDrop = (f, ref) => where(ref) {
-  Baton(arr) =>
+  Be(arr) =>
     Might.Might(
       () => {
         x = f(Array.unsafeAt(0, arr))
