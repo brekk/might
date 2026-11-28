@@ -120,3 +120,39 @@ export toWishWithCancel = (cancel, m) => Wish.Wish(
 )
 toWish :: Might a -> Wish e a
 export toWish = toWishWithCancel(() => {})
+import Array from "Array"
+
+
+
+export type Be a = Be(Array a)
+// really the should be `Be.get`, get it?
+export be = (a) => Be(Array.fromList([a]))
+mightBe :: a -> Might (Be a)
+export mightBe = (a) => Might(() => be(a))
+grab :: Be a -> Might a
+export grab = where {
+  Be(arr) =>
+    Might(() => Array.unsafeAt(0, arr))
+}
+change :: (a -> a) -> Be a -> Might a
+export change = (f, ref) => where(ref) {
+  Be(arr) =>
+    Might(
+      () => {
+        x = f(Array.unsafeAt(0, arr))
+        Array.unsafeSet(0, x, arr)
+        return x
+      },
+    )
+}
+changeDrop :: (a -> a) -> Be a -> Might {}
+export changeDrop = (f, ref) => where(ref) {
+  Be(arr) =>
+    Might(
+      () => {
+        x = f(Array.unsafeAt(0, arr))
+        Array.unsafeSet(0, x, arr)
+        return {}
+      },
+    )
+}

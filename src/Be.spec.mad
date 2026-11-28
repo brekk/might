@@ -1,39 +1,38 @@
 import Study from "Study"
 
-import Be from "@/Be"
 import Might from "@/Might"
 
 
 
 Study.report(
   pipe(
-    Be.theM,
+    Might.mightBe,
     Might.run,
   ),
   "Values can be wrapped in Bes can be wrapped in Might",
-  [#[200, Be.the(200)]],
+  [#[200, Might.be(200)]],
 )
 Study.report(
   pipe(
-    Be.grab,
+    Might.grab,
     Might.run,
   ),
   "Bes can be converted to Might",
-  [#[Be.the(200), 200]],
+  [#[Might.be(200), 200]],
 )
 Study.report(
   pipe(
-    Be.change((x) => x * 2),
+    Might.change((x) => x * 2),
     Might.run,
   ),
   "Bes can be mapped as they are wrapped in Might",
-  [#[Be.the(200), 400]],
+  [#[Might.be(200), 400]],
 )
 Study.report(
   pipe(
-    Be.changeDrop((x) => x * 2),
+    Might.changeDrop((x) => x * 2),
     Might.run,
   ),
   "Bes can be mapped as they are wrapped in Might, with an optional explicit return value",
-  [#[Be.the(200), {}]],
+  [#[Might.be(200), {}]],
 )
