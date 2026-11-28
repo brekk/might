@@ -23,14 +23,14 @@ mainAlgebraic = () => {
 
   raw = Might.run(Might.whileM(Might.mighty(false), Might.mighty("cool")))
   IO.pTrace("RAWAWAWAW", raw)
-  twoThousand = Be.might(2000)
+  twoThousand = Be.theM(2000)
   IO.pTrace("Be", Might.run(twoThousand))
   IO.pTrace("hooray", Might.run(Be.grab(Be.Be(Array.fromList([2000])))))
   IO.pTrace("hooray * 2", Might.run(Be.change((x) => x * 2, Be.Be(Array.fromList([2000])))))
 
   runner = (limit) => Might.run(
     do {
-      b <- Be.might(0)
+      b <- Be.theM(0)
       c <- Might.whileM(map((n) => n < limit, Be.grab(b)), Be.changeDrop((n) => n + 1, b))
       return Be.grab(b)
     },
@@ -63,15 +63,15 @@ main = () => {
     "RAW",
     Might.run(
       do {
-        Be <- Be.might(0)
-        built = twiceM(Be.changeDrop((c) => c + 1, Be))
+        ref <- Be.theM(0)
+        built = twiceM(Be.changeDrop((c) => c + 1, ref))
         // 0: built, not run
-        before <- Be.grab(Be)
+        before <- Be.grab(ref)
         _ <- built
         // 2
-        after <- Be.grab(Be)
+        after <- Be.grab(ref)
         // return Might.mighty(#[before, after])
-        return Might.mighty(#[Be, before, after])
+        return Might.mighty(#[ref, before, after])
       },
     ),
   )

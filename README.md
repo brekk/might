@@ -59,12 +59,12 @@ This power lends itself to modeling any process which has otherwise opaque side-
 
 ### Modeling mutable values
 
-We can use `might`'s `Baton` module to provide a mutable value that is read and written through a `Might` instance.
+We can use `might`'s `Be` module to provide a mutable value that is read and written through a `Might` instance.
 
 ```madlib
 import IO from "IO"
 import Might from "might"
-import Baton from "might/Baton"
+import Be from "might/Be"
 
 twice = (value) => do {
   _ <- value
@@ -76,13 +76,13 @@ main = () => {
     "RAW",
     Might.run(
       do {
-        n <- Baton.might(0)
-        built = twice(Baton.changeDrop((c) => c + 1, n))
+        n <- Be.create(0)
+        built = twice(Be.changeDrop((c) => c + 1, n))
         // 0: built, not run
-        before <- Baton.grab(n)
+        before <- Be.grab(n)
         _ <- built
         // 2
-        after <- Baton.grab(n)
+        after <- Be.grab(n)
         return Might.mighty(#[before, after])
       },
     ),

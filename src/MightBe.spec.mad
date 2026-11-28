@@ -11,7 +11,7 @@ Study.report((x) => x == "yes", "smoke test", [#["yes", true]])
 Study.report(
   (limit) => Might.run(
     do {
-      b <- Be.one(0)
+      b <- Be.theM(0)
       _ <- Might.whileM(map((n) => n < limit, Be.grab(b)), Be.changeDrop((n) => n + 1, b))
       return Be.grab(b)
     },
@@ -22,7 +22,7 @@ Study.report(
 Study.report(
   (limit) => Might.run(
     do {
-      b <- Be.one(0)
+      b <- Be.theM(0)
       _ <- Might.until(map((n) => n >= limit, Be.change((n) => n + 1, b)))
       return Be.grab(b)
     },
@@ -34,7 +34,7 @@ Study.report(
   Study.caseN2(
     (lo, hi) => Might.run(
       do {
-        b <- Be.one(0)
+        b <- Be.theM(0)
         _ <- Might.for(lo, hi, (i) => Be.changeDrop((n) => n + i, b))
         return Be.grab(b)
       },
@@ -46,7 +46,7 @@ Study.report(
 Study.report(
   (xs) => Might.run(
     do {
-      b <- Be.one([])
+      b <- Be.theM([])
       _ <- Might.forEach((x) => Be.changeDrop((acc) => acc ++ [x], b), xs)
       return Be.grab(b)
     },
@@ -57,7 +57,7 @@ Study.report(
 Study.report(
   (n) => Might.run(
     do {
-      b <- Be.one(n)
+      b <- Be.theM(n)
       _ <- Might.mighty(Be.changeDrop((x) => x + 1, b))
       return Be.grab(b)
     },
@@ -75,12 +75,12 @@ Study.report(
     },
   ),
   "Be.one allocates on run",
-  [#[Be.one(0), 0]],
+  [#[Be.might(0), 0]],
 )
 Study.report(
   (n) => Might.run(
     do {
-      b <- Be.one(n)
+      b <- Be.might(n)
       _ <- Might.mighty(chain((_) => Be.changeDrop((x) => x + 1, b), Be.grab(b)))
       return Be.grab(b)
     },

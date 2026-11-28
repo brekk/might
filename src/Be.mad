@@ -10,9 +10,11 @@ import Might from "@/Might"
 
 
 export type Be a = Be(Array a)
-export create = (a) => Be(Array.fromList([a]))
-one :: a -> Might (Be a)
-export one = (a) => Might.Might(() => create(a))
+// really the should be `Be.get`, get it?
+export the = (a) => Be(Array.fromList([a]))
+theM :: a -> Might (Be a)
+export theM = (a) => Might.Might(() => the(a))
+export might = theM
 grab :: Be a -> Might a
 export grab = where {
   Be(arr) =>

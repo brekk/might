@@ -7,11 +7,11 @@ import Might from "@/Might"
 
 Study.report(
   pipe(
-    Be.one,
+    Be.theM,
     Might.run,
   ),
   "Values can be wrapped in Bes can be wrapped in Might",
-  [#[200, Be.create(200)]],
+  [#[200, Be.the(200)]],
 )
 Study.report(
   pipe(
@@ -19,7 +19,7 @@ Study.report(
     Might.run,
   ),
   "Bes can be converted to Might",
-  [#[Be.create(200), 200]],
+  [#[Be.the(200), 200]],
 )
 Study.report(
   pipe(
@@ -27,7 +27,7 @@ Study.report(
     Might.run,
   ),
   "Bes can be mapped as they are wrapped in Might",
-  [#[Be.create(200), 400]],
+  [#[Be.the(200), 400]],
 )
 Study.report(
   pipe(
@@ -35,5 +35,5 @@ Study.report(
     Might.run,
   ),
   "Bes can be mapped as they are wrapped in Might, with an optional explicit return value",
-  [#[Be.create(200), {}]],
+  [#[Be.the(200), {}]],
 )
