@@ -1,5 +1,5 @@
 {
-  "buildHash": "2a22122551e0f8f3928a5c16f2d89d76",
+  "buildHash": "eeecd24f12f330b7d13ba17a6edea9e5",
   "jsApi": {
     "apiInstances": [
       "MonadRec Might",
@@ -13,16 +13,24 @@
     "apiNames": {
       "toWishWithCancel": "({} -> {}) -> Might a -> Wish b a",
       "for": "Integer -> Integer -> (Integer -> Might {}) -> Might {}",
+      "mightBe": "a -> Might (Be a)",
       "whileM": "Might Boolean -> Might a -> Might {}",
       "forEach": "(a -> Might {}) -> List a -> Might {}",
       "run": "Might a -> a",
       "until": "Might Boolean -> Might {}",
       "toWish": "Might a -> Wish b a",
+      "change": "(a -> a) -> Be a -> Might a",
+      "be": "a -> Be a",
+      "changeDrop": "(a -> a) -> Be a -> Might {}",
+      "grab": "Be a -> Might a",
       "mighty": "a -> Might a"
     },
     "apiTypes": {
       "Might a": [
         "Might ({} -> a)"
+      ],
+      "Be a": [
+        "Be (Array a)"
       ]
     }
   },
@@ -39,18 +47,26 @@
     "apiNames": {
       "toWishWithCancel": "({} -> {}) -> Might a -> Wish b a",
       "for": "Integer -> Integer -> (Integer -> Might {}) -> Might {}",
+      "mightBe": "a -> Might (Be a)",
       "whileM": "Might Boolean -> Might a -> Might {}",
       "forEach": "(a -> Might {}) -> List a -> Might {}",
       "run": "Might a -> a",
       "until": "Might Boolean -> Might {}",
       "toWish": "Might a -> Wish b a",
+      "change": "(a -> a) -> Be a -> Might a",
+      "be": "a -> Be a",
+      "changeDrop": "(a -> a) -> Be a -> Might {}",
+      "grab": "Be a -> Might a",
       "mighty": "a -> Might a"
     },
     "apiTypes": {
       "Might a": [
         "Might ({} -> a)"
+      ],
+      "Be a": [
+        "Be (Array a)"
       ]
     }
   },
-  "versionHash": "b24db5c8391ec5c5d93cd0ac083acbdf"
+  "versionHash": "7d23ff901039aef6293954d33d23c066"
 }
