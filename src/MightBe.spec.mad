@@ -1,5 +1,3 @@
-import IO from "IO"
-
 import Study from "Study"
 
 import Be from "@/Be"
