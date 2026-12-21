@@ -1,6 +1,7 @@
 {
-  "buildHash": "eeecd24f12f330b7d13ba17a6edea9e5",
+  "buildHash": "357743c6576604b9f90fadbc55d742b2",
   "jsApi": {
+    "apiAliases": {},
     "apiInstances": [
       "MonadRec Might",
       "Semigroup n590647783936702427, Eq n590647783936702427 => Semigroup (Might n590647783936702427)",
@@ -8,33 +9,33 @@
       "Applicative Might",
       "Functor Might"
     ],
-    "apiAliases": {},
     "apiInterfaces": {},
     "apiNames": {
-      "toWishWithCancel": "({} -> {}) -> Might a -> Wish b a",
-      "for": "Integer -> Integer -> (Integer -> Might {}) -> Might {}",
-      "mightBe": "a -> Might (Be a)",
-      "whileM": "Might Boolean -> Might a -> Might {}",
-      "forEach": "(a -> Might {}) -> List a -> Might {}",
-      "run": "Might a -> a",
-      "until": "Might Boolean -> Might {}",
-      "toWish": "Might a -> Wish b a",
-      "change": "(a -> a) -> Be a -> Might a",
       "be": "a -> Be a",
+      "change": "(a -> a) -> Be a -> Might a",
       "changeDrop": "(a -> a) -> Be a -> Might {}",
+      "for": "Integer -> Integer -> (Integer -> Might {}) -> Might {}",
+      "forEach": "(a -> Might {}) -> List a -> Might {}",
       "grab": "Be a -> Might a",
-      "mighty": "a -> Might a"
+      "mightBe": "a -> Might (Be a)",
+      "mighty": "a -> Might a",
+      "run": "Might a -> a",
+      "toWish": "Might a -> Wish b a",
+      "toWishWithCancel": "({} -> {}) -> Might a -> Wish b a",
+      "until": "Might Boolean -> Might {}",
+      "whileM": "Might Boolean -> Might a -> Might {}"
     },
     "apiTypes": {
-      "Might a": [
-        "Might ({} -> a)"
-      ],
       "Be a": [
         "Be (Array a)"
+      ],
+      "Might a": [
+        "Might ({} -> a)"
       ]
     }
   },
   "llvmApi": {
+    "apiAliases": {},
     "apiInstances": [
       "MonadRec Might",
       "Semigroup n590647783936702427, Eq n590647783936702427 => Semigroup (Might n590647783936702427)",
@@ -42,31 +43,30 @@
       "Applicative Might",
       "Functor Might"
     ],
-    "apiAliases": {},
     "apiInterfaces": {},
     "apiNames": {
-      "toWishWithCancel": "({} -> {}) -> Might a -> Wish b a",
-      "for": "Integer -> Integer -> (Integer -> Might {}) -> Might {}",
-      "mightBe": "a -> Might (Be a)",
-      "whileM": "Might Boolean -> Might a -> Might {}",
-      "forEach": "(a -> Might {}) -> List a -> Might {}",
-      "run": "Might a -> a",
-      "until": "Might Boolean -> Might {}",
-      "toWish": "Might a -> Wish b a",
-      "change": "(a -> a) -> Be a -> Might a",
       "be": "a -> Be a",
+      "change": "(a -> a) -> Be a -> Might a",
       "changeDrop": "(a -> a) -> Be a -> Might {}",
+      "for": "Integer -> Integer -> (Integer -> Might {}) -> Might {}",
+      "forEach": "(a -> Might {}) -> List a -> Might {}",
       "grab": "Be a -> Might a",
-      "mighty": "a -> Might a"
+      "mightBe": "a -> Might (Be a)",
+      "mighty": "a -> Might a",
+      "run": "Might a -> a",
+      "toWish": "Might a -> Wish b a",
+      "toWishWithCancel": "({} -> {}) -> Might a -> Wish b a",
+      "until": "Might Boolean -> Might {}",
+      "whileM": "Might Boolean -> Might a -> Might {}"
     },
     "apiTypes": {
-      "Might a": [
-        "Might ({} -> a)"
-      ],
       "Be a": [
         "Be (Array a)"
+      ],
+      "Might a": [
+        "Might ({} -> a)"
       ]
     }
   },
-  "versionHash": "7d23ff901039aef6293954d33d23c066"
+  "versionHash": "fb4e5c41485d2f56bf4b355240a1a7f8"
 }
