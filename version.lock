@@ -1,72 +1,58 @@
 {
-  "buildHash": "357743c6576604b9f90fadbc55d742b2",
+  "buildHash": "52f619c2ea17fab81b35db0af0c04f72",
   "jsApi": {
     "apiAliases": {},
     "apiInstances": [
-      "MonadRec Might",
-      "Semigroup n590647783936702427, Eq n590647783936702427 => Semigroup (Might n590647783936702427)",
-      "Monad Might",
-      "Applicative Might",
-      "Functor Might"
+       "MonadRec Might",
+       "Semigroup n590647783936702427, Eq n590647783936702427 => Semigroup (Might n590647783936702427)",
+       "Monad Might",
+       "Applicative Might",
+       "Functor Might"
     ],
     "apiInterfaces": {},
     "apiNames": {
-      "be": "a -> Be a",
-      "change": "(a -> a) -> Be a -> Might a",
-      "changeDrop": "(a -> a) -> Be a -> Might {}",
-      "for": "Integer -> Integer -> (Integer -> Might {}) -> Might {}",
-      "forEach": "(a -> Might {}) -> List a -> Might {}",
-      "grab": "Be a -> Might a",
-      "mightBe": "a -> Might (Be a)",
-      "mighty": "a -> Might a",
-      "run": "Might a -> a",
-      "toWish": "Might a -> Wish b a",
-      "toWishWithCancel": "({} -> {}) -> Might a -> Wish b a",
-      "until": "Might Boolean -> Might {}",
-      "whileM": "Might Boolean -> Might a -> Might {}"
+       "be": "a -> Be a",
+       "change": "(a -> a) -> Be a -> Might a",
+       "changeDrop": "(a -> a) -> Be a -> Might {}",
+       "for": "Integer -> Integer -> (Integer -> Might {}) -> Might {}",
+       "forEach": "(a -> Might {}) -> List a -> Might {}",
+       "grab": "Be a -> Might a",
+       "mightBe": "a -> Might (Be a)",
+       "mighty": "a -> Might a",
+       "run": "Might a -> a",
+       "toWish": "Might a -> Wish b a",
+       "toWishWithCancel": "({} -> {}) -> Might a -> Wish b a",
+       "until": "Might Boolean -> Might {}",
+       "whileM": "Might Boolean -> Might a -> Might {}"
     },
-    "apiTypes": {
-      "Be a": [
-        "Be (Array a)"
-      ],
-      "Might a": [
-        "Might ({} -> a)"
-      ]
-    }
+    "apiTypes": {"Be a": ["Be (Array a)"], "Might a": ["Might ({} -> a)"]}
   },
   "llvmApi": {
     "apiAliases": {},
     "apiInstances": [
-      "MonadRec Might",
-      "Semigroup n590647783936702427, Eq n590647783936702427 => Semigroup (Might n590647783936702427)",
-      "Monad Might",
-      "Applicative Might",
-      "Functor Might"
+       "MonadRec Might",
+       "Semigroup n590647783936702427, Eq n590647783936702427 => Semigroup (Might n590647783936702427)",
+       "Monad Might",
+       "Applicative Might",
+       "Functor Might"
     ],
     "apiInterfaces": {},
     "apiNames": {
-      "be": "a -> Be a",
-      "change": "(a -> a) -> Be a -> Might a",
-      "changeDrop": "(a -> a) -> Be a -> Might {}",
-      "for": "Integer -> Integer -> (Integer -> Might {}) -> Might {}",
-      "forEach": "(a -> Might {}) -> List a -> Might {}",
-      "grab": "Be a -> Might a",
-      "mightBe": "a -> Might (Be a)",
-      "mighty": "a -> Might a",
-      "run": "Might a -> a",
-      "toWish": "Might a -> Wish b a",
-      "toWishWithCancel": "({} -> {}) -> Might a -> Wish b a",
-      "until": "Might Boolean -> Might {}",
-      "whileM": "Might Boolean -> Might a -> Might {}"
+       "be": "a -> Be a",
+       "change": "(a -> a) -> Be a -> Might a",
+       "changeDrop": "(a -> a) -> Be a -> Might {}",
+       "for": "Integer -> Integer -> (Integer -> Might {}) -> Might {}",
+       "forEach": "(a -> Might {}) -> List a -> Might {}",
+       "grab": "Be a -> Might a",
+       "mightBe": "a -> Might (Be a)",
+       "mighty": "a -> Might a",
+       "run": "Might a -> a",
+       "toWish": "Might a -> Wish b a",
+       "toWishWithCancel": "({} -> {}) -> Might a -> Wish b a",
+       "until": "Might Boolean -> Might {}",
+       "whileM": "Might Boolean -> Might a -> Might {}"
     },
-    "apiTypes": {
-      "Be a": [
-        "Be (Array a)"
-      ],
-      "Might a": [
-        "Might ({} -> a)"
-      ]
-    }
+    "apiTypes": {"Be a": ["Be (Array a)"], "Might a": ["Might ({} -> a)"]}
   },
-  "versionHash": "fb4e5c41485d2f56bf4b355240a1a7f8"
+  "versionHash": "522c33efdda0b8dc6ce90c991beb9666"
 }
